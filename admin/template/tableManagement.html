@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../style/navigation.css">
+  <link rel="stylesheet" href="../style/tableManagement.css">
+  <title>Document</title>
+
+</head>
+
+
+
+<body>
+
+
+
+<div id="navigation"></div>
+
+<script src="../script/navigation.js"></script>
+
+
+  <div class="dashboard">
+    <div class="contents">
+      <a href="userpage.html">Users Information</a>
+      <a href="foodManagement.html">Food Managemet</a>
+      <a href="order.html">User Orders</a>
+      <a href="tableManagement.html">Table Managemet</a>
+
+    </div>
+
+  </div>
+
+  <div class="table-container">
+    <table class="table">
+      <tr class="heading">
+        <th>SN</th>
+        <th>Profile</th>
+        <th>Username</th>
+        <th>Phone</th>
+        <th>Peoples</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+      <tbody class="rows">
+
+      </tbody>    
+
+    </table>
+  </div>
+
+  <style>
+    #status{
+        border-radius: 5px;
+        border: 2px solid #232323;
+        height: 30px;
+        color:#232323 ;
+    }
+  </style>
+
+<script>
+  // Select all status dropdowns
+  const statusSelects = document.querySelectorAll('select#status');
+
+
+document.addEventListener('DOMContentLoaded',(e)=>{
+  e.preventDefault();
+
+  async function loadTable(){
+   const response = await fetch("http://127.0.0.1:3002/host/getbookTable")
+  const data = await response.json();
+  console.log(data.bookings)
+  const table = document.querySelector('.table')
+  const tableBody = table.querySelector('.rows');
+  tableBody.innerHTML = "";
+  data.bookings.forEach((booking,index)=>{
+    const tr = document.createElement('tr')
+    tr.innerHTML = `
+
+            <td>${index+1}</td>
+        <td><img src="http://127.0.0.1:3002/profile/${encodeURIComponent(booking.user.profile.slice(8))}" alt=""></td>
+        <td>${booking.user.firstname}</td>
+        <td>${booking.user.phone}</td>
+        <td>${booking.peoples}</td>
+        <td>${booking.date}</td>
+        <td>${booking.time}</td>
+        <td>      
+ <button class="remove-btn" style="">Done</button>
+    </td>
+    `;
+
+
+    tr.querySelector(".remove-btn").addEventListener('click',async(e)=>{
+       const response = await fetch("http://127.0.0.1:3002/host/deleteTableBooking", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ _id: booking._id}),
+    credentials: "include",
+  });
+  const data = await response.json();
+  if(data.msg){
+    loadTable();
+  }
+      
+    })
+tableBody.appendChild(tr);
+
+  })
+}
+
+loadTable();
+})
+
+
+
+statusSelects.forEach(select => {
+  function updateBorder() {
+    if (select.value === "Booked") {
+      select.style.borderColor = "green";
+      select.style.color = "green";
+    } else if (select.value === "Completed") {
+      select.style.borderColor = "purple";
+      select.style.color = "purple";
+    } else if (select.value === "Canceled") {
+      select.style.borderColor = "red";
+      select.style.color = "red";
+    } else {
+      select.style.borderColor = "#232323"; 
+      select.style.color = "#232323";
+    }
+
+    }
+
+    // Run on page load to set initial color
+    updateBorder();
+
+    // Change border color when user selects a new option
+    select.addEventListener('change', updateBorder);
+  });
+  
+</script>
+
+<style>
+.remove-btn {
+  background: white;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: rgb(230, 228, 228);
+  color: azure;
+}
+
+
+</style>
+</body>
+
+</html>

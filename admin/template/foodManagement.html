@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../style/addFodd.css" />
+    <link rel="stylesheet" href="../style/editFood.css" />
+    <link rel="stylesheet" href="../style/foodManagement.css" />
+    <link rel="stylesheet" href="../style/navigation.css" />
+    <link rel="stylesheet" href="../style/add-category.css" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div id="navigation"></div>
+
+    <script src="../script/navigation.js"></script>
+
+    <div class="dashboard">
+      <div class="contents">
+        <a href="userpage.html">Users Information</a>
+        <a href="foodManagement.html">Food Managemet</a>
+        <a href="recommendation.html">Manage Recomendation</a>
+        <a href="order.html">User Orders</a>
+        <a href="tableManagement.html">Table Managemet</a>
+      </div>
+    </div>
+
+    <div class="foodContents">
+      <div class="dropdown">
+        <select id="food-option" class="mainCategory catt" name="food"></select>
+
+        <select id="food-varieties" class="subCategory" name="food"></select>
+        <div>
+          <button id="Main-Category" class="type-btn">+Main-Category</button>
+          <button id="sub-Category" class="type-btn">+Sub-Category</button>
+          <button id="delete-Category" class="type-btn" style="width: 70px">
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <!-- <img src="http://127.0.0.1:3002/uploads/gcjlygdolb-Screenshot 2025-09-24 183230.png" alt=""> -->
+
+      <div id="overlay1"></div>
+
+      <div id="Main-Category-container">
+        <form id="Main-Category-form">
+          <h3 class="title">Add Main Category</h3>
+          <input
+            type="text"
+            name="mainCategory"
+            placeholder="Enter Main Category"
+            class="input-box"
+          />
+
+          <label class="file-upload">
+            <span class="file-name">Image for Option..</span>
+            <input type="file" id="image" accept="image/*" name="optionImage" />
+          </label>
+
+          <label class="file-upload">
+            <span class="file-name">Image for Backgorund..</span>
+            <input
+              type="file"
+              id="image"
+              accept="image/*"
+              name="backgroundImage"
+            />
+          </label>
+          <button id="btn" type="submit" class="submit-btn">
+            Add Category
+          </button>
+        </form>
+      </div>
+
+      <div id="Sub-Category-container">
+        <form id="Sub-Category-form">
+          <h3 class="title">Add Sub Category</h3>
+
+          <div class="custom-select-wrapper">
+            <select class="mainCategory" name="from" required></select>
+          </div>
+          <input
+            type="text"
+            name="subCategory"
+            placeholder="Enter Main Category"
+            class="input-box"
+          />
+          <button id="btn" type="submit" class="submit-btn">
+            Add Category
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <div id="delete-Category-container">
+          <form id="delete-Category-form">
+            <select
+              class="mainCategory catt"
+              name="mainCategory"
+              required
+            ></select>
+
+            <!-- Sub Category -->
+
+            <select class="subCategory" name="subCategory">
+              <option value="">Select Sub Category</option>
+            </select>
+
+            <button type="submit">submit</button>
+          </form>
+        </div>
+
+        <style></style>
+      </div>
+
+      <div id="Sub-Category-container">
+        <form id="Sub-Category-form">
+          <h3 class="title">Add Sub Category</h3>
+
+          <div class="custom-select-wrapper">
+            <select class="mainCategory" name="from" required></select>
+          </div>
+          <input
+            type="text"
+            name="subCategory"
+            placeholder="Enter Main Category"
+            class="input-box"
+          />
+          <button id="btn" type="submit" class="submit-btn">
+            Add Category
+          </button>
+        </form>
+      </div>
+
+      <script src="../script/add-category.js"></script>
+
+      <button class="add-btn">+ Add Food</button>
+
+      <div class="table-container">
+        <table class="table">
+          <tr class="heading">
+            <th>SN</th>
+            <th>Image</th>
+            <th>Food Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Edit/Delete</th>
+          </tr>
+
+          <tbody id="food-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="edit-container">
+      <form class="food-form">
+        <label for="foodName">Food Name</label>
+        <input
+          type="text"
+          id="foodName"
+          placeholder="Enter food name"
+          name="name"
+          required
+        />
+
+        <label for="price">Price (Rs)</label>
+        <input
+          type="number"
+          id="price"
+          placeholder="Enter price"
+          name="price"
+          required
+        />
+
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          placeholder="Enter description"
+          name="description"
+          required
+        ></textarea>
+
+        <label for="ingredients">Ingredients</label>
+
+        <textarea
+          style="height: 5px !important; max-height: 10px !important"
+          id="ingredients"
+          placeholder="Enter Ingredients"
+          name="ingredients"
+          required
+        ></textarea>
+
+        <label class="file-upload">
+          <span class="file-name">Choose an image for card</span>
+          <input type="file" id="image" accept="image/*" name="imageCard" />
+        </label>
+        <label class="file-upload">
+          <span class="file-name">Choose an image for details</span>
+          <input type="file" id="image" accept="image/*" name="imageDetail" />
+        </label>
+
+        <input type="text" id="id" name="id" style="display: none" />
+
+        <div class="form-edit-actions">
+          <button type="submit" class="btn add">Edit</button>
+          <button type="button" class="btn cancel" id="closeEditBtn">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div id="addFoodContainer"></div>
+
+    <div id="editFoodContainer"></div>
+
+    <script src="../script/foodManagement.js"></script>
+
+    <script src="../script/addFood.js"></script>
+  </body>
+</html>

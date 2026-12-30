@@ -1,0 +1,108 @@
+  body {
+    display: flex;
+    /* horizontal center */
+    align-items: center;
+    /* vertical center */
+    height: 100vh;
+    /* full screen height */
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #EAEAEA;
+  }
+
+
+
+
+
+  .dashboard {
+    height: 100%;
+    background-color: black;
+    width: 250px;
+  }
+
+  .contents {
+    display: flex;
+    flex-direction: column;
+    margin-top: 190px;
+
+
+
+
+  }
+
+  .contents a {
+    color: white;
+    text-decoration: none;
+    height: 80px;
+
+    display: flex;
+
+    align-items: center;
+    padding-left: 20px;
+  }
+
+  .contents a:hover {
+    background-color: #232323;
+  }
+
+
+.dashboard .contents a:nth-child(4) {
+background-color: #343434;
+}
+
+
+
+
+
+
+  table {
+    border-collapse: collapse;
+    /* Removes double borders */
+    text-align: center;
+    width: 800px;
+
+
+  }
+
+  .heading {
+    background-color: #A01B2C;
+    position: sticky;
+    /* keeps heading fixed */
+    top: 0;
+    color: white;
+    /* stick to top of container */
+    /* stay above other rows */
+  }
+
+
+  th,
+  td {
+    padding: 10px;
+  }
+
+  td {
+    background-color: white;
+  }
+
+  td img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Makes profile image circular */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+  }
+
+  .table-container {
+    max-height: 300px;
+    /* vertical scroll limit */
+    overflow-y: auto;
+    /* vertical scroll */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    /* shadow effect */
+    margin: 10px;
+    margin-left: 180px;
+
+  }

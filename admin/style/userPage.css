@@ -1,0 +1,195 @@
+  body {
+    display: flex;
+    /* horizontal center */
+    align-items: center;
+    /* vertical center */
+    height: 100vh;
+    /* full screen height */
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #EAEAEA;
+  }
+
+
+
+
+
+  .dashboard {
+    height: 100%;
+    background-color: black;
+    width: 250px;
+  }
+
+  .contents {
+    display: flex;
+    flex-direction: column;
+    margin-top: 190px;
+
+
+
+
+  }
+
+  .contents a {
+    color: white;
+    text-decoration: none;
+    height: 80px;
+
+    display: flex;
+
+    align-items: center;
+    padding-left: 20px;
+  }
+
+  .contents a:hover {
+    background-color: #232323;
+  }
+
+
+.dashboard .contents a:nth-child(1) {
+background-color: #343434;
+}
+
+
+
+  .navigation {
+    width: 100%;
+    height: 67px;
+    background-color: black;
+    position: fixed;
+    top: 0;
+    display: flex;
+    align-items: center;
+
+
+  }
+
+  .nav-content {
+    margin-left: 1000px;
+    display: flex;
+    align-items: center;
+
+    gap: 50px;
+  }
+
+
+  .logo img {
+    width: 127px;
+    height: 79px;
+    border-radius: 50%;
+    /* Makes profile image circular */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    padding: 20px;
+
+
+  }
+
+
+  .notification {
+    position: relative;
+    display: inline-block;
+  }
+
+  .notification img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+  }
+
+  .badge {
+    position: absolute;
+    top: -0px;
+    right: 0px;
+    background-color: red;
+    color: white;
+    font-size: 12px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+
+  .admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .admin-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Makes profile image circular */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+  }
+
+  .adminName {
+    color: white;
+    font-size: 18px;
+  }
+
+
+
+
+
+
+
+  table {
+    border-collapse: collapse;
+    /* Removes double borders */
+    text-align: center;
+    width: 800px;
+
+
+  }
+
+  .heading {
+    background-color: #A01B2C;
+    position: sticky;
+    /* keeps heading fixed */
+    top: 0;
+    color: white;
+    /* stick to top of container */
+    /* stay above other rows */
+  }
+
+
+  th,
+  td {
+    padding: 10px;
+  }
+
+  td {
+    background-color: white;
+  }
+
+  td img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Makes profile image circular */
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+  }
+
+  .table-container {
+    max-height: 300px;
+    /* vertical scroll limit */
+    overflow-y: auto;
+    /* vertical scroll */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    /* shadow effect */
+    margin: 10px;
+    margin-left: 180px;
+
+  }
