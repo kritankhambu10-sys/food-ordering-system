@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chicken Burger Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="../css/homePage-header.css" />
+    <link rel="stylesheet" href="../css/option-swiper.css">
+
+
+    <link rel="stylesheet" href="../css/food-card-recommendation.css">
+    <link rel="stylesheet" href="../css/journey.css">
+    <link rel="stylesheet" href="../css/about-table-booking.css">
+    <link rel="stylesheet" href="../css/aboutUs.css">
+    <link rel="stylesheet" href="../css/review.css">
+    <link rel="stylesheet" href="../css/info-container.css">
+    <link rel="stylesheet" href="../css/ratingContainer.css">
+
+
+</head>
+
+<body>
+<div id="blur-overlay"></div>
+    <div id="nav-bar"></div>
+    <script>
+        fetch('navigation.html') // ✅ not 'template/navigation.html'
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('nav-bar').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading navigation:', error));
+    </script>
+    <!-- search bar and photo -->
+
+<div class="rating-container" id="ratingContainer">
+  <div class="rating-header">
+    <h2>Rate Your Items</h2>
+  </div>
+
+  <div class="rating-list">
+    <!-- Example Item -->
+    <div class="rate-item">
+      <div class="item_info">
+        <img src="../images/chicken-wallpaper.png" alt="Food Image">
+        <h5>Chicken Biryani</h5>
+      </div>
+      <div class="rating-section">
+        <div class="stars">
+          <span data-value="1">☆</span>
+          <span data-value="2">☆</span>
+          <span data-value="3">☆</span>
+          <span data-value="4">☆</span>
+          <span data-value="5">☆</span>
+        </div>
+        <button class="submitRating">Submit</button>
+      </div>
+    </div>
+
+    <!-- Duplicate items as needed -->
+    <div class="rate-item">
+      <div class="item_info">
+        <img src="../images/chicken-wallpaper.png" alt="Food Image">
+        <h5>Paneer Tikka</h5>
+      </div>
+      <div class="rating-section">
+        <div class="stars">
+          <span data-value="1">☆</span>
+          <span data-value="2">☆</span>
+          <span data-value="3">☆</span>
+          <span data-value="4">☆</span>
+          <span data-value="5">☆</span>
+        </div>
+        <button class="submitRating">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="menu-content">
+
+
+        <div class="searchBar">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Hungry?<br><br>Let’s Bring the Feast <br> to You!</h1>
+                    <div class="search-bar">
+                        <input  type="text" placeholder="Search your favourite food">
+<a id="search-icon">
+  <i class="fas fa-search"></i>
+</a>
+                    </div>
+                    <div id="search-option-container">
+  <ul class="search-options">
+
+  </ul>
+                    </div>
+                    
+                </div>
+
+            </section>
+
+
+        </div>
+
+<style>/* Container for search options */
+
+
+</style>
+        
+
+
+
+
+
+        <!-- Food options slider -->
+   
+       <div class="food-suggestions">
+    <h1><span class="highlight">You’re Craving,</span> We Have It!</h1>
+
+    <div class="food-options">
+
+        <div class="slide-container swiper">
+            <div class="card-wrapper swiper-wrapper" id="optionContainer">
+
+
+            </div>
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+
+    </div>
+</div>
+
+
+
+<script src="../scripts/swiper-bundle.min.js"></script>
+<script src="../scripts/swiper.js"></script>
+
+
+
+
+
+
+
+        <div class="topFood">
+            
+
+
+        </div>
+
+
+        <div class="homePage-food-boxs" style="padding-top: 100px;">
+
+
+        </div>
+
+        <script src="../scripts/card.js"></script>
+
+
+
+
+
+
+        <div class="table-and-journey">
+
+
+            <div class="about-table-booking">
+                <div class="table-decoration">
+                    <div class="round-design">
+                        <div class="round-design2">
+                            <div class="table-image">
+                                <img src="../images/table.jpg" alt="Table Image" />
+                                <!-- Use a relative path to your image -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="square-design"></div>
+                </div>
+
+                <div class="table-booking-info">
+                    <div class="table-heading">
+                        <h1><span class="highlight">Effortless Table Booking –
+                            </span> <br> Reserve, Dine, Enjoy!</h1>
+                    </div>
+                    <div class="discription">
+                        <p>
+                            At [Your Website Name], our journey began with a simple vision: to make enjoying great
+                            food
+                            easy and
+                            convenient for everyone. What started as a small idea has grown into a trusted platform
+                            where you
+                            can
+                            find delicious meals, whether you're craving vegetarian, non-vegetarian, or a refreshing
+                            drink.
+                            Every
+                            step of our journey has been driven by our passion for food, quality, and providing you
+                            with
+                            a
+                            seamless
+                            ordering experience.
+                            <br><br>
+                            we committed to bringing you fresh, tasty meals and ensuring that every order is
+                            delivered with care. Join us as we continue to grow and innovate, all while keeping your
+                            satisfaction at
+                            the heart of everything we do.
+                            we committed to bringing you fresh, tasty meals and ensuring that every order is
+                            delivered with care. Join us as we continue to grow and innovate, all while keeping your
+                            satisfaction at
+                            the heart of everything we do.
+                        </p>
+                    </div>
+                    <div class="">
+                        <button class="book-button" onclick="location.href='table.html'">Book Now</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="journey" class="discover-our-journey">
+
+
+                <div class="journey-plate-decoration">
+                    <img src="../images/plate2.png" alt="">
+                </div>
+                <div class="journey-our-info">
+                    <div class="journey-heading">
+                        <h1 style="font-size: 40px;"><span class="highlight">Discover</span> Our<br> Journey</h1>
+                    </div>
+
+                    <div class="discription">
+                        <p>At [Your Website Name], our journey began with a simple vision: to make enjoying great
+                            food
+                            easy and
+                            convenient for everyone. What started as a small idea has grown into a trusted platform
+                            where you can
+                            find delicious meals, whether you're craving vegetarian, non-vegetarian, or a refreshing
+                            drink. Every
+                            step of our journey has been driven by our passion for food, quality, and providing you
+                            with
+                            a seamless
+                            ordering experience. We’re committed to bringing you fresh, tasty meals and ensuring
+                            that
+                            every order is
+                            delivered with care. Join us as we continue to grow and innovate, all while keeping your
+                            satisfaction at
+                            the heart of everything we do. We’re committed to bringing you fresh, tasty meals and
+                            ensuring that every order is
+                            delivered with care. Join us as we continue to grow and innovate, all while keeping your
+                            satisfaction at
+                            the heart of everything we do</p>
+                    </div>
+                </div>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const add = document.querySelector('.nav-center a:nth-child(2)');
+    add.addEventListener('click', (e) => {
+      e.preventDefault();  // prevent default link jump
+      document.getElementById('journey').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+
+
+                <div class="journey-our-pic">
+
+
+                    <div class="journey-round-design">
+
+                        <div class="journey-round-container">
+
+                            <div class="journey-rotating-image">
+                                <img src="../images/rotate-plate.png" alt="">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="img1">
+                        <img src="../images/our-img1.jpeg" alt="">
+                    </div>
+
+                    <div class="img2">
+                        <img src="../images/our-img2.jpeg" alt="">
+                    </div>
+
+                    <div class="img3">
+                        <img src="../images/our-img3.jpeg" alt="">
+                    </div>
+
+                    <div class="img4">
+                        <img src="../images/our-img4.jpeg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="our-service">
+            <h1><span class="highlight">Our Exceptional</span> Services</h1>
+            <div class="service-container">
+                <div class="delivery">
+                    <img src="../images/delivery.png" alt="">
+                    <h5>Delivery</h5>
+                </div>
+                <div class="pickup">
+                    <img src="../images/pick-up.png" alt="">
+                    <h5>Pickup</h5>
+                </div>
+                <div class="dineIn">
+                    <img src="../images/dine-in.png" alt="">
+                    <h5>Dine in</h5>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div class="review-content"></div>
+        <div class="wave-content">
+
+            <div class="big-plate-decoration">
+                <img src="../images/big-plate-decoration.png" alt="">
+
+            </div>
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                <path fill="#D9D9D9" fill-opacity="1" d="M0,0L40,48
+       C80,96,160,192,240,224
+       C320,256,400,224,480,176
+       C560,128,640,64,720,80
+       C800,96,880,192,960,224
+       C1040,256,1120,224,1200,224
+       C1280,192,1360,96,1400,48
+       L1440,0L1440,320L0,320Z" />
+            </svg>
+
+
+            <div class="review-container">
+                <section class="customer-reviews-section">
+                    <h2><span class="highlight">Hear from Our</span> Valued Customers</h2>
+
+                    <div class="customer-reviews-slider swiper">
+                        <div class="swiper-wrapper" id="reviewContainer">
+                            <!-- Slide 1 -->
+
+
+
+                             </div>
+
+                        </div>
+
+                </section>
+
+                <div class="review-pagination"></div>
+            </div>
+
+        </div>
+
+        <!-- Swiper JS -->
+        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+        <script src="../scripts/review.js"></script>
+
+
+
+
+        <div class="contact-us">
+            <h1><span class="highlight">Reach Out</span> to Us</h1>
+            <div class="contact-container">
+
+
+                <div class="location">
+                    <img src="../images/location-icon.png" alt="">
+                    <h4>Delivery</h4>
+                    <p>Madhyapur,Thimi</p>
+                </div>
+
+                <div class="phone">
+                    <img src="../images/phone-icon.png" alt="">
+                    <h4>Pickup</h4>
+                    <p>977+ 9869423523</p>
+                </div>
+
+                <div class="telephone">
+                    <img src="../images/telephone-icon.png" alt="">
+                    <h4>Telephone</h4>
+                    <p>01-6672183</p>
+                </div>
+
+
+                <div class="email">
+                    <img src="../images/email-icon.png" alt="">
+                    <h4>Email</h4>
+                    <p>bhojansewa@gmail.com</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+ 
+
+
+
+
+
+        <div class="mobile-app-container">
+            <div class="promo">
+                <h1><span class="highlight">DOWNLOAD</span><br>ON MOBILE</h1>
+                <p>Craving something tasty? <br><br>Get your favorite food! <br><br>delivered anytime, anywhere!
+                    🍔🚀</p>
+                <h6>It's Free to Download 😊</h6>
+
+                <div class="download-source-icon">
+                    <img src="../images/download-source.png" alt="Download Source" />
+                </div>
+            </div>
+
+            <div class="mobile-app-image">
+                <img src="../images/mobileApp.png" alt="Mobile App Preview 1" />
+            </div>
+        </div>
+
+
+
+
+
+        <div id="footer"></div>
+
+        <script src="../scripts/footer.js"></script>
+
+
+<div id="cart"></div>
+
+
+
+        <div id="infoContainer"></div>
+        <script src="../scripts/info-container.js"></script>
+
+
+
+        <div id="loginPage"></div>
+
+        <script src="../scripts/login.js"></script>
+
+
+
+
+        <div id="registerPage"></div>
+    <script src="../scripts/register.js"></script>
+<script src="../scripts/logout.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </head>
+
+ <script src="../scripts/userStatus.js"></script>
+
+</body>
+
+
+</div>
+<script src="../scripts/navigation.js">
+</script>
+
+<script src="../scripts//searchFood.js"></script>
+</body>
+</html>
+

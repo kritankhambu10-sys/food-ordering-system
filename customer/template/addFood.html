@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Food Item</title>
+  </head>
+  <body>
+    <div class="overlay" id="overlay">
+      <div class="add-food-container">
+        
+        <form class="food-form" id="addFoodForm">
+          <h2>Add New Food Item</h2>
+
+          <!-- Main Category -->
+          <select class="mainCategory catt " id="defaultMain" name="mainCategory">
+          
+          </select>
+
+          <!-- Sub Category -->
+
+          <select class="subCategory" name="subCategory" required>
+         
+          </select>
+
+
+          <!-- Food Name -->
+          <input
+            type="text"
+            id="foodName"
+            placeholder="Enter food name"
+            name="name"
+            required
+          />
+
+          <!-- Price -->
+          <input
+            type="number"
+            id="price"
+            placeholder="Enter price"
+            name="price"
+            required
+          />
+
+          <!-- Description -->
+          <textarea
+            id="description"
+            placeholder="Enter description"
+            name="description"
+            required
+          ></textarea>
+
+<textarea
+  style="height: 5px !important; max-height: 10px !important;"
+  id="ingredients"
+  placeholder="Enter Ingredients"
+  name="ingredients"
+  required
+></textarea>
+
+
+
+          <!-- Image Upload -->
+          <label class="file-upload">
+            <span class="file-name">Choose an image for card</span>
+            <input type="file" id="image" accept="image/*" name="imageCard" />
+          </label>
+                    <label class="file-upload">
+            <span class="file-name">Choose an image for details</span>
+            <input type="file" id="image" accept="image/*" name="imageDetail" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn add">Add</button>
+            <button type="button" class="btn cancel" id="closeFormBtn">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

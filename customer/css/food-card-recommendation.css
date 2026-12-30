@@ -1,0 +1,242 @@
+
+
+
+
+
+
+    
+
+.item-card{
+    display: flex;
+    gap:30px;
+    padding-top: 40px;
+}
+
+.item-box {
+  width: 310px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.item-box:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);  /* deeper shadow */
+  transform: translateY(-3px); /* slight lift */
+  cursor: pointer; /* change cursor to pointer on hover */
+}
+
+/* Stretch image edge to edge and remove top gap */
+        /* Stretch image edge to edge and remove top gap */
+        .image-container {
+            position: relative;
+            height: 200px;
+            width: calc(100% + 32px);
+            margin-left: -16px;
+            margin-right: -16px;
+            margin-top: -16px;
+            overflow: hidden;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+        .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* makes image fit perfectly */
+    display: block;      /* removes extra white space */
+}
+
+
+.curved-bottom-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Shapes behind everything */
+.item-shape {
+  width: 330px;
+  height: 80px;
+  position: absolute;
+  top: 135px;
+  left: 49%;
+  transform: translateX(-50%);
+  clip-path: ellipse(48% 39% at 51% 50%);
+  background-color: rgb(255, 255, 255);
+  border-radius: 60px;
+  padding: 10px;
+  z-index: 0;
+}
+
+.item-shape2 {
+  width: 380px;
+  left: 0%;
+  top: 40%;
+  height: 45px;
+  position: absolute;
+  background-color: rgb(255, 255, 255);
+  z-index: 0;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  height: 45px;
+  background-color: #b30000;
+  color: white;
+  font-weight: bold;
+  padding: 4px 8px;
+  font-size: 14px;
+  clip-path: polygon(
+    0 100%,
+    0 0,
+    100% 0,
+    100% 100%,
+    50% 70%
+  );
+}
+
+/* All content below image pushed upward using small gaps */
+.stars {
+  color: #A01B2C;
+  margin-top: -50px;
+  margin-bottom: 6px;
+  font-size: 30px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  padding-bottom: 20px;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -30px;
+  z-index: 3;
+  padding: 0px 0px 20px 0px;
+
+}
+
+.item-name {
+  font-weight: 1200;
+  font-size: 18px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+
+}
+
+.price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #A01B2C;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 5px;
+  padding: 4px 10px;
+  line-height: 1.1;
+  gap: 1px;
+    z-index: 3;
+
+}
+
+.description {
+  font-size: 14px;
+  color: #000000;
+  margin-top: 4px;
+  flex-grow: 1;
+  padding-bottom: 20px;
+}
+.quantity-btn {
+    display: flex;
+   /* stack quantity and cart button */
+    align-items: center;    /* center inside card */
+    gap: 6px;               /* spacing between quantity and cart */
+    width: 100%;
+    margin: 10px 0;
+}
+
+.quantity-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;               /* smaller gap */
+    padding: 2px 4px;       /* smaller padding */
+    border: 1px solid #ccc; /* thinner border */
+    border-radius: 6px;
+    box-shadow: none;       /* remove shadow to reduce bulk */
+    box-sizing: border-box;
+    font-size: 40px;
+   
+
+}
+
+.qty-dec-btn,
+.qty-inc-btn {
+    border: none;
+    background-color: white;
+    padding: 2px 4px;       /* very small buttons */
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 25px;        /* smaller font */
+    color: #A01B2C;
+    font-weight: 700;
+}
+
+.qty {
+    font-size: 25px;         /* smaller quantity number */
+    font-weight: 500;
+    width: 18px;            /* smaller width */
+    text-align: center;
+    color: #A01B2C;
+    margin: 0;
+}
+
+.cart-btn {
+    background-color: #A01B2C;
+    color: white;
+    font-weight: 400;
+    border: none;
+    border-radius: 6px;
+    width: 100%;  
+    width: 100px;          /* fit parent card */
+    height: 40px;           /* smaller height */
+    cursor: pointer;
+
+        
+}
+
+.cart-btn:hover {
+    background-color: #b71c1c;
+}
+
+
+        .popular-items {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .decoration-container {
+            width: 1420px;
+            height: 267px;
+            background-color: #c8c6c6;
+            border-radius: 10px;
+            position: absolute;
+            top: 310px;
+             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .highlight {
+            color: #A01B2C;
+        }

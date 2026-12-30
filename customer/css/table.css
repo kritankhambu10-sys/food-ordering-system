@@ -1,0 +1,340 @@
+#open-calendar {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.calendar-popup {
+  display: none;
+  position: absolute;
+  top: 30px;
+  left: 140px;
+  background-color: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+
+}
+
+.calendar {
+  width: 350px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #A01B2C;
+  color: white;
+}
+
+.calendar-header button {
+  background: transparent;
+  border: none;
+  font-size: 1.5em;
+  color: white;
+  cursor: pointer;
+}
+
+#month-year {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+.calendar-weekdays,
+.calendar-dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-weekdays div,
+.calendar-dates div {
+  text-align: center;
+  padding: 10px;
+}
+
+.calendar-weekdays {
+  background-color: #eaeef3;
+  font-weight: bold;
+}
+
+.calendar-dates div {
+  border-bottom: 1px solid #eaeef3;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.calendar-dates div:hover {
+  background-color: #f1f1f1;
+}
+
+.calendar-dates div.today {
+  background-color: #f2596e;
+  color: white;
+  border-radius: 50%;
+}
+
+.calendar-dates div.selected {
+  background-color: #5cb85c;
+  color: white;
+  border-radius: 50%;
+}
+
+.img h1 {
+  position: absolute;
+  color: #ffffff;
+  font-size: 50px;
+}
+
+
+
+.calender-btn {
+  display: flex;
+  gap: 15px;
+
+  align-items: center;
+}
+
+.calender-btn button {
+  border: none;
+  font-size: 30px;
+  background-color: rgb(41, 41, 41);
+  cursor: pointer;
+  color: #f9f9f9;
+  font-size: 30px !important;
+}
+
+.calender-btn button :hover {
+  color: #686668;
+}
+
+.calender-btn p {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 90;
+}
+
+.table-booking-info {
+  color: white;
+  background: black;
+  padding: 10px 120px 10px 10px;
+  border-radius: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  min-width: 250px;
+  max-width: 400px;
+
+  height: fit-content;
+  margin: 20px auto;
+  font-size: 16px;
+  line-height: 1.5;
+  position: absolute;
+  top: 250px;
+  left: 80px;
+}
+
+.booking-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-icon {
+  margin-left: 490px;
+}
+
+.table-icon h1 {
+  font-size: 58px;
+  font-weight: 700;
+
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #eaeaea;
+  display: flex;
+  justify-content: center;
+
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.table-booking-container {
+  width: 100%;
+  max-width: 30%;
+  height: 450px;
+  /* <--- Add this */
+  border-radius: 30px;
+  background-color: rgb(41, 41, 41);
+  position: relative;
+  top: -100px;
+  border: 3px solid #a01b2c;
+  margin: 20px auto;
+  /* Center it horizontally */
+  box-shadow: 0 7px 15px rgba(146, 15, 15, 0.2);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 20px;
+  position: relative;
+}
+
+.img {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  /* optional */
+}
+
+.img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Use 'contain' if you want the whole image without cropping */
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  /* semi-transparent dark overlay */
+  pointer-events: none;
+  /* So it doesn't block clicks */
+}
+
+.people-count-conatiner,
+.booking-time-conatiner {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #333;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+select {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  max-width: 400px;
+}
+
+select:focus {
+  outline: none;
+  border: 2px solid #a01b2c;
+  box-shadow: 0 0 5px rgba(160, 27, 44, 0.2);
+}
+
+.tableBook-btn {
+  padding: 12px;
+  font-size: 16px;
+  background-color: #a01b2c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 120px;
+  position: relative;
+  left: 140px;
+  top:50px
+}
+
+.tableBook-btn:hover {
+  background-color: #8a1827;
+}
+
+
+          .cart{
+    display: none !important;
+  }
+
+
+  
+  #confirmation-popup {
+  position: fixed;
+  top: 30%;
+  left: 25%;
+  width: 50%;
+  height: 100%;
+  background: white;
+  height: 200px;
+border-radius: 30px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+  text-align: center;
+  padding: 20px;
+}
+
+#confirmation-popup h4 {
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 8px 8px 0 0;
+  margin: 0;
+  font-size: 18px;
+  width: 100%;
+  max-width: 350px;
+}
+
+
+      #btns{
+        display: flex;
+        gap: 50px;
+      }
+
+#confirmation-popup p {
+  background: #fff;
+  padding: 10px 15px;
+  margin: 0;
+  width: 100%;
+  max-width: 350px;
+  color: #555;
+  font-size: 14px;
+}
+
+#confirmation-popup button {
+  margin: 10px 5px 0;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#confirmation-popup button:first-of-type {
+  background: #e0e0e0;
+  color: #333;
+}
+
+#confirmation-popup button:last-of-type {
+  background: #0b76ff;
+  color: white;
+}

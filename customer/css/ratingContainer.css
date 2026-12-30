@@ -1,0 +1,122 @@
+/* Container */
+.rating-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  max-width: 95%;
+  height: 500px;
+  max-height: 90%;
+  background-color: azure;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  padding: 20px;
+  pointer-events: auto;
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* Header */
+.rating-header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: sans-serif;
+}
+
+/* Scrollable list */
+.rating-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-right: 10px;
+}
+
+/* Card layout */
+.rate-item {
+  display: flex;
+  background: #f7f7f7;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  align-items: center; /* vertical center */
+  gap: 30px;
+}
+
+/* Left: Image + Food Name */
+.item_info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 180px;
+  text-align: center;
+}
+
+.item_info img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.item_info h5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Right: Stars + Submit */
+.rating-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* horizontal center */
+  justify-content: center; /* vertical center */
+  gap: 10px;
+  flex: 1; /* take remaining horizontal space */
+}
+
+/* Stars styling */
+.stars {
+  display: flex;
+  gap: 5px;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.stars span {
+  transition: color 0.2s;
+}
+
+.stars span.selected {
+  color: gold;
+}
+
+/* Submit button */
+.submitRating {
+  padding: 8px 20px;
+  border: none;
+  background-color: #A01B2C;
+  color: white;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.submitRating:hover {
+  background-color: #c54e4e;
+}
+
+/* Scrollbar */
+.rating-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rating-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}

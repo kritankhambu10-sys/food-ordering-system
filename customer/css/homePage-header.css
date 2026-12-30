@@ -1,0 +1,174 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #EAEAEA;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+
+
+
+
+
+    .menu-content{
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 30px;
+   
+      
+    }
+
+
+    .homePage-food-boxs{
+      display: flex;
+      flex-direction: column;
+
+      gap: 180px;
+    }
+
+
+
+
+
+
+
+
+
+
+    /* ..............................................Search bar....................................................................
+    .....................................................................................................................
+    .....................................................................................................................
+     */
+    .hero {
+      display: flex;
+      background: url("../images/image.png");
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px;
+      background-color: #000;
+      color: white;
+      flex-wrap: wrap;
+      height: 507px; /* full screen height */
+
+    }
+
+    .hero-content h1 {
+      font-size: 40px;
+      font-weight: 600;  
+      text-align: center;
+     padding-left: 40px; /* Same effect, depending on spacing needs */
+
+    }
+
+    .search-bar {
+      display: flex;
+      padding: 40px;
+    }
+
+    .search-bar input {
+      padding: 12px;
+      width: 300px;
+      border: none;
+      font-size: 14px;
+      border-radius: 20px;
+      margin-left: 30px;
+      
+    }
+    #search-icon{
+      position: relative; 
+     right: 30px;
+      top: 8px;
+        z-index: 999; 
+        color: rgb(0, 0, 0);
+        font-size: 18px;
+    }
+
+    .search-bar button {
+      background-color: #b61c32;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+
+#search-option-container {
+  display: none;
+  width: 280px;                  
+  background-color: rgba(83, 83, 83, 0.8);
+  margin-left: 80px;  
+  margin-top: -38px;        /* now works */
+  position: relative;        /* relative keeps margin working */
+  border-radius: 0px 0px 5px 5px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 5px 0;
+  z-index: 99;
+  height: auto;
+}
+
+
+/* Search options list */
+.search-options {
+  list-style: none;   /* remove bullets */
+  margin: 0;
+  padding: 0;
+}
+
+/* Each option */
+.search-options li {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* Hover effect */
+.search-options li:hover {
+  background-color: #5b5b5b;
+}
+
+/* Optional: limit max height and scroll if many items */
+#search-option-container {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+/* For Chrome, Edge, Safari */
+#search-option-container::-webkit-scrollbar {
+  width: 6px;          /* width of scrollbar */
+  background: transparent; /* background of scrollbar track */
+}
+
+#search-option-container::-webkit-scrollbar-thumb {
+  background: transparent; /* thumb color */
+  border-radius: 3px;      /* rounded corners */
+}
+
+/* For Firefox */
+#search-option-container {
+  scrollbar-width: thin;      /* makes scrollbar thin */
+  scrollbar-color: transparent transparent; /* thumb and track */
+}
+
+
+
+
+    /* ..............................................Food options....................................................................
+    .....................................................................................................................
+    .....................................................................................................................
+     */
+
+
+    /* Food Options (Swiper container) */

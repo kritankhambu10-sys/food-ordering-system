@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css/table.css" />
+  </head>
+
+  <body>
+    <div id="navigation"></div>
+
+    <div class="booking-info">
+      <div class="img">
+        <h1>Reserve Your Seat for a Memorable Dining Experience</h1>
+        <img src="../images/table 2.webp" alt="" />
+        <div class="overlay"></div>
+      </div>
+
+      <div class="booking-container">
+        <div class="table-booking-container">
+          <div class="people-count-conatiner">
+            <label for="people-count">Number of people:</label>
+            <select id="people-count" name="people" required>
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3">3 people</option>
+              <option value="4">4 people</option>
+              <option value="5">5 people</option>
+            </select>
+          </div>
+
+
+          <div class="calender-btn" id="calBtn">
+            <label for="people-count">Select a Date:</label>
+            <button id="open-calendar">
+              <i class="fa-solid fa-calendar-days"></i>
+            </button>
+            <p id="booked-date"></p>
+          </div>
+
+          <div class="calendar-popup" id="calendar-popup">
+            <div class="calendar">
+              <div class="calendar-header">
+                <button id="prev-month">&#8249;</button>
+                <div id="month-year"></div>
+                <button id="next-month">&#8250;</button>
+              </div>
+              <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+              </div>
+              <div class="calendar-dates"></div>
+            </div>
+          </div>
+
+          <div class="booking-time-conatiner">
+            <label for="time">Time:</label>
+            <select id="time" name="time" required>
+              <option value="9">9 AM</option>
+              <option value="10">10 AM</option>
+              <option value="11">11 AM</option>
+              <option value="12">12 PM</option>
+              <option value="13">1 PM</option>
+              <option value="14">2 PM</option>
+              <option value="15">3 PM</option>
+              <option value="16">4 PM</option>
+              <option value="17">5 PM</option>
+              <option value="18">6 PM</option>
+              <option value="19">7 PM</option>
+              <option value="20">8 PM</option>
+            </select>
+
+
+
+          <button class="tableBook-btn" type="submit">Book Now</button>
+
+        </div>
+      </div>
+    </div>
+
+
+
+          </div>
+
+    <div id="confirmation-popup">
+<h4>Are you sure you one to book?</h4>
+<p>once its confirm you cant cancel</p>
+<div id="btns">
+<button>No</button>
+<button>Yes</button>
+</div>
+    </div>
+
+
+    <style>
+
+
+    </style>
+    <script src="../scripts/userStatus.js"></script>
+  </body>
+
+
+<script>
+  async function navLoad() {
+    // Load the navigation HTML
+    const response = await fetch("navigation.html");
+    const data = await response.text();
+    document.querySelector("#navigation").innerHTML = data;
+
+    // Now the nav elements exist, attach event listeners
+  document.querySelector('#notification-btn').style.display = 'none';
+    // Logout button
+    const logoutBtn = document.querySelector(".logout");
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        fetch('http://127.0.0.1:3002/logout', {
+          method: 'GET',
+          credentials: 'include'
+        })
+        .then(res => res.json())
+        .then(data => {
+          console.log(data);
+          window.location.href = "http://127.0.0.1:5200/customer/template/homePage.html";
+        })
+        .catch(err => console.error("Logout error:", err));
+      });
+    }
+
+    // Login and Register buttons
+    const loginBtn = document.querySelector(".nav-right a:nth-child(1)");
+    const registerBtn = document.querySelector(".nav-right a:nth-child(2)");
+
+    const goToHomePage = (e) => {
+      e.preventDefault();
+      window.location.href = "http://127.0.0.1:5200/customer/template/homePage.html";
+    };
+
+    if (loginBtn) loginBtn.addEventListener("click", goToHomePage);
+    if (registerBtn) registerBtn.addEventListener("click", goToHomePage);
+  }
+
+  // Call navLoad after DOM is ready
+  document.addEventListener("DOMContentLoaded", navLoad);
+</script>
+
+
+<script>
+  const bookBtn = document.querySelector(".tableBook-btn");
+  const peopleSelect = document.querySelector("#people-count");
+  const timeSelect = document.querySelector("#time");
+  const calendarBtn = document.querySelector("#open-calendar");
+  const calendarText = document.querySelector(".calender-btn p"); // ✅ shows selected date
+  const confirmation = document.querySelector('#confirmation-popup');
+
+  const btns = document.querySelector("#btns");
+  const noBtn = btns.children[0];
+  const yesBtn = btns.children[1];
+
+  let isConfirmed = false;
+
+  // ✅ DISABLE BUTTON INITIALLY
+  bookBtn.disabled = true;
+  bookBtn.style.opacity = "0.5";
+  bookBtn.style.cursor = "not-allowed";
+
+  // ✅ FUNCTION TO CHECK IF ALL SELECTED
+  function validateBooking() {
+    const peopleSelected = peopleSelect.value !== "";
+    const timeSelected = timeSelect.value !== "";
+    const dateSelected = calendarText.textContent.trim() !== "";
+
+    if (peopleSelected && timeSelected && dateSelected) {
+      bookBtn.disabled = false;
+      bookBtn.style.opacity = "1";
+      bookBtn.style.cursor = "pointer";
+    } else {
+      bookBtn.disabled = true;
+      bookBtn.style.opacity = "0.5";
+      bookBtn.style.cursor = "not-allowed";
+    }
+  }
+
+  // ✅ WATCH FOR CHANGES
+  peopleSelect.addEventListener("change", validateBooking);
+  timeSelect.addEventListener("change", validateBooking);
+
+  // ✅ CALENDAR DATE SET (THIS RUNS AFTER USER PICKS A DATE)
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("calendar-date")) {
+      validateBooking();
+    }
+  });
+
+  // ✅ BOOK BUTTON CLICK
+  bookBtn.addEventListener("click", () => {
+
+    if (bookBtn.disabled) return;
+
+    if (isConfirmed) return;
+
+    confirmation.style.display = "flex";
+  });
+
+  // ✅ NO → CLOSE POPUP
+  noBtn.addEventListener("click", () => {
+    confirmation.style.display = "none";
+  });
+
+  // ✅ YES → CONFIRM BOOKING
+  yesBtn.addEventListener("click", () => {
+    confirmation.style.display = "none";
+
+    isConfirmed = true;
+
+    bookBtn.textContent = "Booked";
+    bookBtn.style.backgroundColor = "#ad5561";
+
+    peopleSelect.disabled = true;
+    timeSelect.disabled = true;
+    calendarBtn.disabled = true;
+  });
+
+
+  document.querySelector('.tableBook-btn').addEventListener('click', async (e) => {
+    
+    const date = document.querySelector('#booked-date').textContent.trim();
+    const peoples = document.querySelector("#people-count").value;
+    const time = document.querySelector('#time').value;
+
+    try {
+      const response = await fetch("http://127.0.0.1:3002/bookTable", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"   // ✅ FIXED SPELLING
+        },
+        body: JSON.stringify({ date, peoples, time }),
+        credentials: "include"
+      });
+
+      const data = await response.json(); // ✅ read server response
+      console.log("Server Response:", data);
+
+    } catch (error) {
+      console.error("Booking Error:", error);
+    }
+
+  });
+
+
+
+  document.addEventListener('DOMContentLoaded',async(e)=>{
+    e.preventDefault();
+   const response = await fetch("http://127.0.0.1:3002/bookDetails",{
+    method:"GET",
+    credentials:"include"
+   });
+   const data = await response.json()
+   const bookInfo = data.bookStatus;
+   if(bookInfo){
+ 
+    document.querySelector('#booked-date').textContent = bookInfo.date;
+    document.querySelector("#people-count").value = bookInfo.peoples;
+    document.querySelector('#time').value = bookInfo.time;
+    peopleSelect.disabled = true;
+    timeSelect.disabled = true;
+    calendarBtn.disabled = true;
+     bookBtn.textContent = "Booked";
+    bookBtn.style.backgroundColor = "#ad5561";
+
+
+   }
+
+
+
+  })
+
+
+</script>
+
+  <script src="../scripts/table.js"></script>
+
+  <div id="footer"></div>
+  <script src="../scripts/footer.js"></script>
+</html>

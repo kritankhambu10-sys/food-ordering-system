@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+
+.navbar {
+  height: 60px;
+  width: 100%;
+  background-color: #0f1111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 50px;
+  z-index: 999;
+  position: fixed;
+top: 0;
+
+  
+
+  
+}
+
+/* Left logo */
+.logo img {
+  height: 40px;
+}
+.cart, .logout {
+  position: absolute;  /* position relative to navbar */
+  top: 50%;            /* vertically center */
+  transform: translateY(-50%);
+  right: 50px;         /* distance from right edge */
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Center nav links */
+.nav-center {
+  position: absolute;    /* absolute positioning relative to navbar */
+  left: 50%;             /* center horizontally */
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;             /* spacing between links */
+}
+/* Right login/register */
+.nav-right {
+  display: flex;
+  gap: 30px;
+}
+
+.logout {
+  display: flex;
+  gap: 30px;
+}
+
+.cart {
+  display: flex;
+  gap: 30px;
+  right: 70px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #ff9900;
+}
+
+.table-booking {
+  background-color: #b61c32;
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: white;
+}
+
+.logout {
+  right: 10px;  /* shift left so it doesn't overlap cart */
+}
+
+/* Cart icon */
+.cart img {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  right: -30px;
+}
+
+.cart img:hover {
+  transform: scale(1.1);
+}
+
+/* Links styling */
+.logout a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.logout a:hover {
+  color: #ff9900;
+}
+
+
+
+
+
+/* Notification Dropdown */
+.notification-box {
+  padding-top: 30px;
+  position: fixed;
+  top: 50px;
+  right: 280px;           /* adjust according to your layout */
+  width: 300px;
+  height: 400px;
+  background: #0f1111;
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  display: none;          /* hidden by default */
+  flex-direction: column;
+  z-index: 9999;
+  overflow-x: none;
+    overflow-y: scroll;
+}
+/* Chrome, Edge, Safari */
+.notification-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.notification-box::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.notification-box::-webkit-scrollbar-thumb {
+  background: #444;   /* light black */
+  border-radius: 10px;
+}
+
+.notification-box::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Firefox */
+.notification-box {
+  scrollbar-color: #444 #1a1a1a;
+  scrollbar-width: thin;
+}
+
+
+.notification-item {
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.notification-item:last-child {
+  border-bottom: none;
+}
+
+
+
+.time {
+  display: block;
+  font-size: 11px;
+  color: gray;
+  margin-top: 4px;
+}
+
+/* Notification Icon (same behavior as cart) */
+.notification {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 140px;           /* sits left of cart */
+  display: flex;
+  align-items: center;
+}
+
+.notification img {
+  width: 45px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.notification img:hover {
+  transform: scale(1.1);
+}
+
+.notification-num {
+  position: absolute;
+  top: 1px;
+  right: 10px;
+  background-color: #A01B2C;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  padding: 0px 0px 0px 6px;
+  justify-content: center;
+}
+
+/* Cart Icon */
+.cart {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+}
+
+.cart a {
+  display: inline-block;
+  position: relative;
+}
+
+.cart img {
+  width: 35px;
+  height: 35px;
+}
+
+/* Quantity Badge for Cart */
+.qty-num {
+  position: absolute;
+  top: -2px;
+  right: -10px;
+  background-color: #A01B2C;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

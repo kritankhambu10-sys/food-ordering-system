@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Fit with Dropdown</title>
+
+    <link rel="stylesheet" href="../css/menu.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  </head>
+
+  <body>
+    <div id="navigation"></div>
+
+    <div class="menuHead">
+      <div id="CategoryImg">
+
+      </div>
+      <select id="food-option" name="food"></select>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search your favourite food" />
+        <a style="position: absolute; left: 260px; top: 10px;">
+  <i class="fas fa-search"></i>
+</a>
+      </div>
+    </div>
+
+
+
+    <div class="menu-container">
+      <div class="menu-container-heading">
+        <h6>Food items</h6>
+      </div>
+      <ul id="sub-categories"></ul>
+    </div>
+
+    <div class="my-bag">
+      <div class="my-bag-heading">
+        <h6>My Bags</h6>
+      </div>
+
+      <div class="bag-items">
+        <ul>
+    <li class="bag-item-qty">
+      <span class="quantity">X2</span>
+      <div class="item-type">
+        <h4>Burger:</h4>
+        <p>Chicken Burger</p>
+      </div>
+      <span class="price">Rs.12</span>
+      <button class="delete-cart-btn">X</button>
+    </li>
+          
+        </ul>
+      </div>
+
+      <div class="amount-calculation">
+        <div class="amounts">
+          <span class="label">Sub total:</span>
+          <span class="value">Rs. <span>3000</span></span>
+        </div>
+        <div class="amounts">
+          <span class="label">Delivery charge:</span>
+          <span class="value">Rs. <span>100</span></span>
+        </div>
+        <div class="amounts">
+          <span class="label">Grand total:</span>
+          <span class="value">Rs. <span>3100</span></span>
+        </div>
+        <button class="checkout-btn" onclick="window.location.href='http://127.0.0.1:5200/customer/template/checkout.html'">
+  Proceed to checkout
+</button>
+
+      </div>
+    </div>
+
+<div class="search-option-container" id="search-option-container">
+  <ul class="search-options"> </ul>
+</div>
+
+
+
+
+
+    <div class="popular-items" id="menu-card"></div>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-column" style="width: 60px">
+          <h3>Madhyapur Food</h3>
+          <p>
+            Delicious food, delivered to your doorstep with love and speed. We
+            provide every type of food. Your happiness is our first priority
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">My Orders</a></li>
+            <li><a href="#">Cart</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>Contact</h4>
+          <p>📍 Madhyapur Thimi, Bhaktapur</p>
+          <p>📞 +977-9876543210</p>
+          <p>✉️ support@madhyapurfood.com</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Madhyapur Food. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+
+      <div id="infoContainer"></div>
+      <script src="../scripts/searchFood.js"></script>
+    <script src="../scripts/menu.js"></script>
+    <script src="../scripts/userStatus.js"></script>
+
+  
+        <script src="../scripts/info-container.js"></script>
+  </body>
+
+
+</html>
